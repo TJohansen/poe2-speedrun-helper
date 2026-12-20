@@ -123,12 +123,14 @@ function detour(z) {
 function focusView(z) {
   const next = all[all.findIndex(zone => zone.id === z.id)+1]
   return `<div class="chapter">
-    <div class="eyebrow">Act ${numerals[player().act]} <span>/</span> ${z.type}</div>
-    <h1 class="${z.name.length > 21 ? 'long' : z.name.length > 12 ? 'medium' : ''}">${z.name}</h1>
-    ${objectives(z)}
-    ${reward(z)}
-    ${detour(z)}
-    <details ${hintOpen?'open':''}><summary>${icon('hint')} Area hint ${icon('down')}</summary><p>${z.hint}</p></details>
+    <div class="focus-info">
+      <div class="eyebrow">Act ${numerals[player().act]} <span>/</span> ${z.type}</div>
+      <h1 class="${z.name.length > 21 ? 'long' : z.name.length > 12 ? 'medium' : ''}">${z.name}</h1>
+      ${objectives(z)}
+      ${reward(z)}
+      ${detour(z)}
+      <details ${hintOpen?'open':''}><summary>${icon('hint')} Area hint ${icon('down')}</summary><p>${z.hint}</p></details>
+    </div>
     <div class="steps"><button class="primary" data-finish="${z.id}">${done(z.id) ? (next?'Next area':'View rewards') : 'Complete area'} ${icon('arrow')}</button>
     ${!done(z.id) && next ? '<button class="skip" data-next>Skip for now</button>' : ''}</div></div>`
 }
@@ -177,9 +179,15 @@ function render() {
     <button id="summary" aria-label="Rewards">${icon('rewards')} <span>Rewards</span></button>
     <button id="profile" aria-label="Character profiles" aria-haspopup="menu" aria-expanded="false">${icon('profile')} <span></span>${icon('down')}</button>`
   $('#profile span').textContent = name
+  const previous = $('.focus-info')
+  const scroll = previous && $('[data-finish]').dataset.finish === current().id ? previous.scrollTop : 0
   $('#hero').innerHTML = focus ? focusView(current()) : overviewView()
   if (focus) {
-    $('details').ontoggle = e => {hintOpen = e.target.open}
+    $('.focus-info').scrollTop = scroll
+    $('details').ontoggle = e => {
+      if (e.target.open && !hintOpen) e.target.scrollIntoView({block:'nearest'})
+      hintOpen = e.target.open
+    }
     renderTimeline($('#timeline'),route(),current().id,done,go)
   } else list()
 }
