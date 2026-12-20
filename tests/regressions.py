@@ -1,0 +1,207 @@
+"""Release regressions. Run against the same project subpath served by Pages."""
+import json
+import shutil
+import sys
+from playwright.sync_api import sync_playwright
+
+URL = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:3000/'
+KEY = 'poe2-speedrun-helper.profiles.v1'
+
+
+def saved(page):
+    return json.loads(page.evaluate('key => localStorage.getItem(key)', KEY))
+
+
+def wait_for_check(page, zone):
+    page.wait_for_function(
+        "([key,id]) => JSON.parse(localStorage.getItem(key))?.all[0].checks[id]?.[0]",
+        arg=[KEY, zone])
+
+
+def tabs(browser):
+    context = browser.new_context(reduced_motion='reduce')
+    first, second = context.new_page(), context.new_page()
+    first.goto(URL)
+    second.goto(URL)
+    first.click('[data-all=riverbank]')
+    second.wait_for_selector('[data-all=riverbank][aria-checked=true]')
+    second.click('[data-mode]')
+    first.wait_for_selector('[data-finish=clearfell-encampment]')
+    assert saved(second)['all'][0]['checks']['riverbank'] == [True, True]
+
+    # Keep the second tab in the Rewards dialog so its snapshot stays stale.
+    second.click('#summary')
+    first.click('[data-task="0"] + .square')
+    wait_for_check(first, 'clearfell-encampment')
+    second.click('[data-boon=boon-medved] + .square')
+    second.wait_for_selector('#expedition-status:has-text("Another tab")')
+    assert saved(first)['all'][0]['checks']['clearfell-encampment'][0]
+    second.reload()
+    assert second.is_checked('[data-task="0"]')
+    context.close()
+
+
+def immediate_reload(page):
+    page.goto(URL)
+    page.click('#summary')
+    # Keep the async write queued until the document is destroyed.
+    page.evaluate("""key => new Promise(ready => {
+      navigator.locks.request(key, () => {
+        ready()
+        return new Promise(() => {})
+      })
+    })""", KEY)
+    page.check('[data-boon=boon-uhtred]')
+    assert page.evaluate('key => localStorage.getItem(key)', KEY) is None
+    page.reload()
+    page.click('#summary')
+    assert page.is_checked('[data-boon=boon-uhtred]')
+    page.close()
+
+
+def recovery(page):
+    page.goto(URL)
+    page.click('[data-all=riverbank]')
+    wait_for_check(page, 'riverbank')
+    state = saved(page)
+    old = dict(state['all'][0], name='Older run',
+               checks={'gone': [True], 'clearfell': [True, False, True]},
+               picks={'halls-dead': ['obsolete', '+5% Cold Resistance']})
+    state['all'] += [None, old]
+    page.evaluate('([key,value])=>localStorage.setItem(key,value)', [KEY, json.dumps(state)])
+    page.reload()
+    assert page.get_attribute('[data-all=riverbank]', 'aria-checked') == 'true'
+    page.click('#profile')
+    page.click('.profile-list button:has-text("Older run")')
+    page.wait_for_selector('#profile span:has-text("Older run")', state="attached")
+    page.wait_for_function("key => JSON.parse(localStorage.getItem(key)).active === 1", arg=KEY)
+    fixed = saved(page)
+    assert len(fixed['all']) == 2
+    assert fixed['all'][1]['checks'] == {'clearfell': [True, False]}
+    assert fixed['all'][1]['picks'] == {'halls-dead': ['', '+5% Cold Resistance']}
+    page.click('#profile')
+    with page.expect_download() as download:
+        page.click('button:has-text("Download recovery data")')
+    assert json.loads(download.value.path().read_text()) == [None, old]
+    page.click('#profile')
+    page.once('dialog', lambda dialog: dialog.accept())
+    page.click('button:has-text("Discard recovery copy")')
+    assert page.evaluate('key => localStorage.getItem(key)', KEY + '.recovery') is None
+
+    # Repair is only for browser data. File imports remain strict.
+    page.click('#profile')
+    page.set_input_files('.profile-menu input[type=file]', {
+        'name': 'invalid.json', 'mimeType': 'application/json',
+        'buffer': json.dumps({'version': 1, 'profile': old}).encode()
+    })
+    page.wait_for_selector('.profile-status:has-text("valid profile")')
+    assert saved(page) == fixed
+    page.close()
+
+
+def privacy(page):
+    marker = 'LocalOnlyTestCharacter'
+    requests = []
+    def check_request(route):
+        request = route.request
+        local = (request.url.startswith(URL.rstrip('/') + '/') and
+                 marker not in request.url and request.method == 'GET' and
+                 request.post_data is None)
+        requests.append(local)
+        if local:
+            route.continue_()
+        else:
+            route.abort()
+
+    page.context.route('**/*', check_request)
+    page.goto(URL)
+    page.click('#profile')
+    page.click('[data-action=new]')
+    page.fill('.profile-form input', marker)
+    page.click('.profile-form button')
+    page.click('[data-all=riverbank]')
+    page.click('#profile')
+    with page.expect_download() as download:
+        page.click('[data-action=export]')
+    backup = download.value.path()
+    assert json.loads(backup.read_text())['profile']['name'] == marker
+    page.click('#profile')
+    page.set_input_files('.profile-menu input[type=file]', backup)
+    page.wait_for_function("name => document.querySelector('#profile span').textContent === name",
+                           arg=marker + ' (2)')
+    assert page.get_attribute('[data-all=riverbank]', 'aria-checked') == 'true'
+    for index in range(6):
+        page.click(f'button[data-act="{index}"]')
+        page.wait_for_selector(f'#land[data-act="{index+1}"]')
+    assert requests and all(requests)
+    assert not page.context.cookies()
+    page.close()
+
+
+def navigation(page):
+    page.goto(URL)
+    page.click('#hide')
+    page.click('[data-expand=riverbank]')
+    for i in [0, 1]:
+        page.click(f'[data-zone=riverbank][data-task="{i}"] + .square')
+    assert not page.locator('[data-all=riverbank]').count()
+    page.click('[data-mode]')
+    assert page.inner_text('h1') == 'Clearfell Encampment'
+    page.click('[data-task="0"] + .square')
+    page.keyboard.press('ArrowRight')
+    assert page.inner_text('h1') == 'Clearfell'
+    page.click('[data-task="0"] + .square')
+    page.keyboard.press('f')
+    assert page.locator('#overview').is_visible()
+    page.close()
+
+
+def failed_save(page):
+    page.add_init_script("Storage.prototype.setItem = () => { throw new Error('quota') }")
+    page.goto(URL)
+    page.click('#summary')
+    page.click('[data-boon=boon-uhtred] + .square')
+    error = page.locator('dialog #expedition-status')
+    error.wait_for(state='visible')
+    assert 'Export' in error.inner_text()
+    page.wait_for_function("""() => {
+      const e = document.querySelector('#expedition-status')
+      const {x,y} = e.getBoundingClientRect()
+      return document.elementFromPoint(x+4,y+4) === e
+    }""")
+    page.close()
+
+
+def artwork(page):
+    page.route('**/art/5*.webp', lambda route: route.abort())
+    page.goto(URL)
+    page.wait_for_selector('#land[data-act="1"] img')
+    page.click('button[data-act="4"]')
+    page.wait_for_selector('#land.preview[data-act="5"]')
+    assert page.get_attribute('#weather','data-act') == '5'
+    assert not page.locator('#land img').count()
+    assert 'previews.webp' in page.eval_on_selector('#land', "e => getComputedStyle(e,'::before').backgroundImage")
+    page.click('button[data-act="1"]')
+    page.wait_for_selector('#land[data-act="2"]:not(.preview) img')
+    page.close()
+
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
+    errors = []
+    def new_page(width=1200, height=840):
+        page = browser.new_page(viewport={'width': width, 'height': height}, reduced_motion='reduce')
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.set_default_timeout(8000)
+        return page
+
+    tabs(browser)
+    immediate_reload(new_page())
+    recovery(new_page())
+    privacy(new_page())
+    navigation(new_page())
+    failed_save(new_page(390,600))
+    artwork(new_page(1920,1080))
+    assert not errors, errors
+    browser.close()
+    print('Save integrity, recovery, privacy, navigation, storage warning and image fallback checks passed')

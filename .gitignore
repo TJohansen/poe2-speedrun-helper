@@ -1,0 +1,35 @@
+# Local credentials and configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.netrc
+.ssh/
+.aws/
+*.local
+
+# Personal saves, browser and test output
+poe2-*.json
+profiles*.json
+backups/
+downloads/
+playwright-report/
+test-results/
+*.log
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+_site/
+
+# Local workspace and original design studies
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+design/*.png
+design/README.md

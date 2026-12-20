@@ -1,0 +1,63 @@
+#land img, #land::before {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+#land.preview::before, #land:not([data-act])::before {
+  content: '';
+  background: url(art/previews.webp) var(--tile) / 300% 200%;
+  filter: blur(7px);
+}
+#exile {
+  z-index: 1;
+  position: absolute;
+  filter: brightness(.78);
+  transition: filter .36s;
+  left: calc(1310 / 1672 * 100%);
+  top: calc(270 / 941 * 100%);
+  width: calc(362 / 1672 * 100%);
+  height: calc(420 / 941 * 100%);
+}
+#cloth[hidden] { display:none }
+/* Keep the moving edge of the cape in the banner crop on wide monitors. */
+@media(min-width:1200px) {
+  body:not(.focus) #land {
+    width: min(100%, 1940px);
+    right: 0;
+    top: 0;
+    transform: translateY(-6%);
+  }
+  body:not(.focus) #scene { background:#020608 }
+}
+@media(min-width:1941px) {
+  body:not(.focus) #land {
+    mask-image:linear-gradient(90deg,transparent,#000 15%);
+  }
+}
+#exile:not(.animated)::before {
+  content:'';
+  position:absolute;
+  inset: .95238% auto auto 3.31492%;
+  width:93.37017%;
+  height:93.33333%;
+  background:url(art/exile.webp) center/100% 100% no-repeat;
+}
+#exile::after {
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:4.8%;
+  width:60%;
+  height:6%;
+  background:radial-gradient(ellipse,#050207dc 25%,transparent 72%);
+  transform:rotate(-6deg);
+  z-index:-1;
+}
+#cloth { display:block; width:100%; height:100% }
+#land[data-act="2"] #exile { filter:brightness(.78) sepia(.42) saturate(1.4) }
+#land[data-act="3"] #exile { filter:brightness(.76) hue-rotate(9deg) }
+#land[data-act="5"] #exile { filter:brightness(.74) sepia(.25) saturate(1.6) }
+#land[data-act="6"] #exile { filter:brightness(.8) hue-rotate(-22deg) }
+body { overflow-x:clip }
+#scene { width:100vw }

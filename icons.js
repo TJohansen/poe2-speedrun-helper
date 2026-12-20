@@ -1,0 +1,24 @@
+const icons = {
+  Explore: '<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z" fill="currentColor"/>',
+  Rush: '<path d="m4 6 6 6-6 6m9-12 6 6-6 6" stroke-width="2"/>',
+  Optional:'<path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>',
+  Required:'<path d="m4 2 3 1 12 13-3 3L3 6ZM13 21l8-8m-3 5 4 4M3 14l7 7M6 18l-4 4m3-6 4-4m3 3-4 4M12 8l5-5 4-1-1 4-5 5"/>',
+  All:'<path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/>',
+  focus:'<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><path d="m12 8 4 4-4 4-4-4Z"/>',
+  rewards:'<path d="M2 9l5-5h10l5 5-10 12ZM2 9h20M7 4l5 17 5-17M9 9l3-5 3 5"/>',
+  profile:'<circle cx="12" cy="7" r="4"/><path d="M4 21c0-11 16-11 16 0Z"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
+  arrow:'<path d="M2 12h19m-7-7 7 7-7 7"/>',
+  side:'<path d="M5 3v8q0 3 3 3h12m-5-5 5 5-5 5"/>',
+  check:'<path d="m4 12 5 5L20 6" stroke-width="2.3"/>',
+  hint:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3v.2"/>'
+}
+export const icon = key => `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">${icons[key]}</svg>`
+
+export function reward(zone) {
+  if (!zone.reward) return ''
+  const index = [/Cold/i, /Passive/i, /Spirit/i, /Life/i, /Mana|Ascendancy/i, /Lightning/i, /Fire/i,
+    /access|vendor|bench|identification|Anvil/i, /draught|justice/i].findIndex(pattern => pattern.test(zone.reward))
+  const n = index < 0 ? 4 : index
+  return `<span class="benefit jewel${n}"><i style="background-position:${n%3*50}% ${Math.floor(n/3)*50}%"></i>${zone.reward}</span>`
+}
