@@ -1,0 +1,102 @@
+#summary[data-missing] {position:relative}
+#summary[data-missing]::after {
+  content:""; position:absolute; top:-2px; left:15px;
+  width:7px; height:7px; border-radius:50%; background:#ffc16d;
+  box-shadow:0 0 0 2px #0a1215,0 0 8px #ffa63885
+}
+
+/* Keep the switcher and close button visible while reviewing long lists. */
+dialog[open]:has(.reward-tabs) {
+  --gutter:clamp(16px,4vw,30px);
+  display:flex; flex-direction:column;
+  padding:0; overflow:hidden; width:min(94vw,670px); max-height:90svh;
+  background:radial-gradient(ellipse at 30% -10%,var(--tint),transparent 54%),
+             linear-gradient(150deg,#101b20,#070d0f);
+}
+dialog:has(.reward-tabs) h2 {margin:22px 46px 6px var(--gutter); font-size:clamp(29px,7.4vw,40px)}
+dialog:has(.reward-tabs) .close {width:40px; height:40px; right:8px; top:10px}
+.reward-tabs {display:flex; flex:none; border-bottom:1px solid var(--line); padding:0 var(--gutter); gap:clamp(14px,4vw,32px)}
+.reward-tabs button {
+  position:relative; min-height:46px; font-size:clamp(13px,3vw,15px);
+  font-weight:500; color:#b7c2c4
+}
+.reward-tabs button:hover,.reward-tabs [aria-selected=true] {color:var(--accent)}
+.reward-tabs [aria-selected=true]::after {
+  content:""; position:absolute; bottom:-1px; left:0; right:0;
+  background:var(--accent); height:2px; box-shadow:0 0 10px var(--tint)
+}
+.reward-tabs ~ [role=tabpanel] {
+  padding:0 var(--gutter) 22px; overflow:auto; overscroll-behavior:contain;
+  scrollbar-color:#627377 transparent; scrollbar-width:thin; outline-offset:-3px
+}
+.reward-tabs ~ [role=tabpanel] h3 {margin:24px 0 9px; letter-spacing:.09em}
+.bonus-through,.bonus-complete {
+  display:flex; align-items:center; gap:9px; color:#b8c9cb; font-size:14px; margin:17px 0 12px
+}
+.bonus-through b {color:var(--ink); font-weight:500}
+.bonus-through .icon,.bonus-complete {color:var(--accent)}
+
+.bonus-stats {width:100%; border-spacing:0; font-size:14px; font-variant-numeric:tabular-nums}
+.bonus-stats th {font-weight:400}
+.bonus-stats th,.bonus-stats td {padding:5px 8px; border-bottom:1px solid var(--line); text-align:right}
+.bonus-stats th:first-child {padding-left:0; text-align:left}
+.bonus-stats th:last-child,.bonus-stats td:last-child {padding-right:0}
+.bonus-stats thead th {font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:#a4b6bb; padding-block:8px}
+.bonus-stats th span {display:flex; align-items:center; gap:9px}
+.bonus-stats i {
+  flex:none; width:29px; height:29px;
+  background:url(art/rewards.webp); background-size:300%; mix-blend-mode:screen
+}
+.bonus-stats td {width:19%; color:#c4d0d3}
+.bonus-stats [data-collected] {font-weight:600; color:var(--accent)}
+.bonus-stats .shortfall [data-collected],.bonus-missing h3 {color:#ffcb83}
+.bonus-note {color:#afbec1; margin:12px 0; font-size:13px}
+.bonus-help {margin:0; font-size:14px}
+.bonus-help summary {width:100%; min-height:40px; color:var(--accent)}
+.bonus-help summary .icon:last-child {margin-left:auto}
+.bonus-guide {
+  display:grid; grid-template-columns:minmax(150px,31%) 1fr;
+  align-items:center; gap:12px; background:#01060955; padding:14px; font-size:13px;
+  color:#bfc9cb; border:1px solid var(--line)
+}
+.bonus-guide svg {display:block; width:100%; max-width:230px; margin:auto}
+.bonus-guide p {max-width:none; margin:0}
+.bonus-guide p+p {margin-top:.7em}
+.bonus-guide b {color:var(--ink); font-weight:500}
+.bonus-missing button,.bonus-choices button {
+  width:100%; display:grid; align-items:center; gap:4px 12px; padding:11px 0;
+  grid-template-columns:1fr 1fr auto; border-top:1px solid var(--line); font-size:14px; text-align:left
+}
+.bonus-missing button:hover,.bonus-choices button:hover,#all-rewards .reward-link:hover {
+  background:linear-gradient(90deg,transparent,var(--tint))
+}
+.bonus-missing button>span:nth-child(2),.bonus-choices button {color:#c5d0d4}
+.bonus-missing small {display:block; color:var(--accent)}
+.bonus-choices button {grid-template-columns:1fr auto; font-size:13px}
+.bonus-choices strong {display:block; color:var(--ink); font-size:14px; font-weight:500}
+.bonus-choices button>span {display:grid; gap:8px}
+.bonus-missing .icon,.bonus-choices .icon {width:16px; color:var(--accent)}
+.bonus-choices button:hover strong {color:var(--accent)}
+
+/* Focus mode scales up area rewards and objectives. Keep the dialog compact. */
+#all-rewards .benefit {margin:0; gap:7px; font:14px/1.4 Inter,sans-serif; text-shadow:none}
+#all-rewards .benefit i {width:28px; height:28px}
+#all-rewards .objectives {font-size:14px}
+#all-rewards .square {width:20px; height:20px}
+#all-rewards .objectives label {gap:12px; min-height:42px}
+#all-rewards .totals {font-variant-numeric:tabular-nums}
+#expedition-status:empty {margin:0}
+
+@media(max-width:550px) {
+  .bonus-stats {font-size:13px}
+  .bonus-stats th,.bonus-stats td {padding:7px 4px}
+  .bonus-stats th span {gap:5px}
+  .bonus-stats i {width:22px; height:22px}
+  .bonus-stats thead th {letter-spacing:.02em; font-size:10px}
+  .bonus-note {font-size:12px}
+  .bonus-guide {grid-template-columns:1fr}
+  .bonus-guide svg {max-width:180px}
+  .bonus-missing button {grid-template-columns:1fr auto; gap:1px 10px}
+  .bonus-missing button>span:nth-child(2) {font-size:13px}
+  .bonus-missing button>.icon {grid-area:1 / 2 / 3}
+}

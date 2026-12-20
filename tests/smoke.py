@@ -12,6 +12,11 @@ with sync_playwright() as pw:
     page.set_default_timeout(4000)
     page.goto(sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:3000/')
     click = page.click
+
+    def all_rewards():
+        click('#summary')
+        click('[data-reward-tab=all]')
+
     click('[data-all=riverbank]')
     click('#hide')
     assert not page.locator('[data-all=riverbank]').count()
@@ -35,21 +40,26 @@ with sync_playwright() as pw:
     assert page.inner_text('h1') == 'Ogham Farmlands'
     page.reload()
     assert page.inner_text('h1') == 'Ogham Farmlands'
-    click('#summary')
+    all_rewards()
     assert '30 / 100' in page.inner_text('.totals')
     page.mouse.click(4,4)
     assert not page.locator('dialog').is_visible()
     assert page.inner_text('h1') == 'Ogham Farmlands'
-    click('#summary')
+    all_rewards()
     page.check("[data-boon=boon-uhtred]")
     page.reload()
-    click("#summary")
+    all_rewards()
     assert page.is_checked("[data-boon=boon-uhtred]")
     assert "30 / 100" in page.inner_text(".totals")
-    click('[data-go=halls-dead]')
+    click('dialog .reward-link[data-go=halls-dead]')
     page.select_option('[data-pick="1"]', index=2)
     page.reload()
     assert page.input_value('[data-pick="1"]') == '+5% Cold Resistance'
+    page.check('[data-task="1"]')
+    click('#summary')
+    assert '+5% Cold Resistance' in page.inner_text('.bonus-choices [data-go=halls-dead]')
+    assert page.get_attribute('[data-stat=cold] [data-collected]', 'data-collected') == '15'
+    page.keyboard.press('Escape')
     click('#profile')
     assert not page.locator('dialog').is_visible()
     click('[data-action=edit]')
@@ -79,7 +89,7 @@ with sync_playwright() as pw:
           const ids = [...document.querySelectorAll('[data-all][aria-checked=false]')].map(b=>b.dataset.all)
           for(const id of ids) document.querySelector('[data-all="'+id+'"]').click()
         }''')
-    click('#summary')
+    all_rewards()
     assert '24 / 24' in page.inner_text('.totals') and '100 / 100' in page.inner_text('.totals')
     assert not errors, errors
     browser.close()

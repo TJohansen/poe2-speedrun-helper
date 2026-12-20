@@ -1,0 +1,78 @@
+/* The marker and return arrow follow the saved act while browsing. */
+#acts .has-progress::before {
+  content:""; position:absolute; left:50%; bottom:12%;
+  width:6px; height:6px; transform:translateX(-50%) rotate(45deg);
+  background:var(--progress-color);
+  box-shadow:0 0 7px color-mix(in srgb,var(--progress-color) 50%,transparent);
+  outline:1px solid color-mix(in srgb,var(--progress-color) 45%,transparent);
+  outline-offset:2px;
+}
+#tools [data-resume] {
+  min-height:34px; white-space:nowrap; gap:6px;
+}
+#tools [data-resume] .icon, #tools [data-resume]:hover {color:var(--progress-color)}
+#tools [data-resume] b {font-weight:inherit}
+article.active::before {
+  content:""; position:absolute; z-index:1; top:27px; left:-4px;
+  width:8px; height:8px; background:var(--progress-color);
+  transform:rotate(45deg); box-shadow:0 0 8px color-mix(in srgb,var(--progress-color) 50%,transparent);
+  pointer-events:none;
+}
+article.active {box-shadow:inset 1px 0 color-mix(in srgb,var(--progress-color) 65%,transparent)}
+.area-actions {
+  display:grid; align-items:start; margin-top:12px; font-size:14px; color:#c2cdcf
+}
+.area-actions details {grid-area:1/1; margin:0; font-size:inherit}
+.area-actions details p { line-height:1.6; margin-bottom:0}
+.area-actions summary,.saved-place,[data-set-progress] {
+  display:flex; align-items:center; gap:6px; min-height:34px;
+}
+.saved-place,[data-set-progress] {font-size:14px; width:fit-content; color:#c4d0d1}
+.area-actions :is(.saved-place,[data-set-progress]) {grid-area:1/1; margin-left:9.5em; z-index:1}
+.saved-place,[data-set-progress]:hover {color:var(--accent)}
+.saved-place .icon {fill:color-mix(in srgb,currentColor 20%,transparent)}
+.extra :is(.saved-place,[data-set-progress]) {margin-top:6px}
+
+/* Optional Vaal encounters have their own counter and do not gate area completion. */
+.crystal {display:inline-flex; align-items:center; flex:none}
+.crystal:not(.lit) {opacity:.78; filter:saturate(.78)}
+.crystal.lit {filter:brightness(1.2) drop-shadow(0 0 5px #ff534a99)}
+.name .crystal .icon {font-size:21px}
+.beacon-task {display:flex; align-items:center; gap:12px}
+.beacon-task label {min-width:0}
+.beacon-task input:checked+.square {color:#310a0c; border-color:#ff9184; background:#ff9184}
+.beacon-task button,.beacon-count {
+  color:#ffb2a3; font:500 14px Inter; display:inline-flex; gap:6px;
+  min-height:34px; align-items:center; white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.beacon-task button {font-size:clamp(13px,.74em,18px)}
+.beacon-task button:hover,.beacon-count:hover {color:#ffe3d9}
+.beacon-count {margin-left:22px; vertical-align:middle}
+.beacon-count b {font-weight:500; margin-left:4px}
+.chapter>.primary:has(+.beacon-count) {display:inline-flex; vertical-align:middle; margin-bottom:0}
+.chapter>.primary+.beacon-count {margin-top:clamp(20px,1.8vw,34px)}
+.beacon-summary h3 {display:flex; align-items:center; gap:7px; color:#ffb2a3}
+.beacon-summary h3 span {margin-left:auto; font:500 14px Inter}
+.beacon-summary p,.beacon-guidance,.extra .beacon-guidance {font:14px/1.5 Inter; color:#e1c3b9; margin:5px 0 10px}
+.beacon-summary>div {display:grid; grid-template-columns:repeat(2,1fr); column-gap:24px}
+.beacon-summary button {
+  display:flex; align-items:center; text-align:left; gap:8px; padding:8px 0;
+  min-height:42px; border-top:1px solid var(--line); font-size:14px;
+}
+.beacon-summary button>.icon {margin-left:auto; color:var(--muted); width:16px}
+.beacon-summary button:has(.lit)>.icon {color:#ffa293}
+@media(max-width:740px){
+  #acts .has-progress::before {width:5px; height:5px; bottom:7%; outline-offset:1px}
+  .chapter>.primary+.beacon-count {margin:20px 0 0 10px; font-size:13px; gap:3px}
+  .area-actions {font-size:13px}
+  .area-actions summary,.area-actions [data-set-progress],.area-actions .saved-place {font-size:13px; gap:4px}
+  .beacon-task {gap:8px}
+  .beacon-summary>div {grid-template-columns:1fr}
+  article.active::before {top:20px}
+}
+@media(max-width:380px){
+  .chapter>.primary:has(+.beacon-count) {padding:0 10px; gap:6px}
+  .chapter>.primary+.beacon-count {font-size:12px; margin-left:4px}
+  .area-actions :is(.saved-place,[data-set-progress]) {margin-left:8.7em}
+}

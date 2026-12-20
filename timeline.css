@@ -141,3 +141,13 @@
 @media(prefers-reduced-motion:no-preference) {
   .tl-stop[aria-current] i {animation:beacon 3s ease-in-out infinite}
 }
+
+/* The outer diamond marks the saved stop, independent of keyboard focus. */
+.tl-stop.is-progress i::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border: 1px solid var(--progress-color);
+  box-shadow: 0 0 7px color-mix(in srgb,var(--progress-color) 35%,transparent);
+}
+.tl-stop.is-progress:not([aria-current]) { color: var(--progress-color) }

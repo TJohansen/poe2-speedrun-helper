@@ -10,25 +10,25 @@ const act3 = [
     hint: 'Use the upper exit for the Jungle Ruins.'
   },
   {
-    id: 'jungle-ruins', name: 'Jungle Ruins', type: 'Explore',
+    id: 'jungle-ruins', name: 'Jungle Ruins', type: 'Explore', beacon: true,
     tasks: ['Defeat Mighty Silverfist', 'Read the Book of Specialisation', 'Activate the waypoint near the Venom Crypts'],
     reward: '+2 Passive Skill Points',
-    hint: 'Ask the explorers for directions. Return here after the Crypts to reach the Infested Barrens.'
+    hint: 'Ask the explorers to mark the Infested Barrens on your minimap. Return here after the Crypts to take that exit.'
   },
   {
-    id: 'venom-crypts', name: 'The Venom Crypts', type: 'Explore', branch: 'jungle-ruins',
+    id: 'venom-crypts', name: 'The Venom Crypts', type: 'Explore', branch: 'jungle-ruins', beacon: true,
     tasks: ['Recover the venom from the corpse', 'Return to Servi and drink a Venom Draught'],
     reward: 'Venom Draught',
     choices: ['25% increased Stun Threshold', '30% increased Elemental Ailment Threshold', '25% increased Mana Regeneration Rate'],
-    hint: 'Reach the safe area before opening a town portal. Waypoint back to the Jungle Ruins.'
+    hint: 'After collecting the venom, portal to town from the safe area called A Reprieve. Return via the Jungle Ruins waypoint.'
   },
   {
-    id: 'infested-barrens', name: 'Infested Barrens', type: 'Rush',
-    tasks: ['Find Alva and activate the waypoint', 'Enter the Chimeral Wetlands'],
-    hint: 'Skip the side camps. The Azak Bog entrance comes later in the Waterways.'
+    id: 'infested-barrens', name: 'Infested Barrens', type: 'Rush', beacon: true,
+    tasks: ['Activate the Infested Barrens waypoint', 'Enter the Chimeral Wetlands'],
+    hint: 'Speak to Alva if she’s by the waypoint. Try the outer edge for the Wetlands exit, or help the explorers reveal it on your map.'
   },
   {
-    id: 'chimeral-wetlands', name: 'Chimeral Wetlands', type: 'Explore',
+    id: 'chimeral-wetlands', name: 'Chimeral Wetlands', type: 'Explore', beacon: true,
     tasks: ['Find the Temple of Chaos waypoint', 'Defeat Xyclucian and take the Inscribed Ultimatum'],
     reward: 'Trial of Chaos access',
     hint: 'The Ravaged Camp logbook reveals the temple. The Machinarium entrance is behind the Chimera.'
@@ -43,12 +43,12 @@ const act3 = [
     id: 'machinarium', name: "Jiquani’s Machinarium", type: 'Explore',
     tasks: ['Call Alva and power the first altar', 'Use Small Soul Cores to open Blackjaw’s door', 'Defeat Blackjaw and consume the Flame Core', 'Open the path to the Sanctum'],
     reward: '+10% Fire Resistance',
-    hint: 'Save a core for the Sanctum before opening any loot rooms.'
+    hint: 'After powering the first altar, save two Small Soul Cores for Blackjaw’s door and one for the Sanctum.'
   },
   {
-    id: 'jiquani-sanctum', name: "Jiquani’s Sanctum", type: 'Required',
+    id: 'jiquani-sanctum', name: "Jiquani’s Sanctum", type: 'Required', beacon: true,
     tasks: ['Speak to Alva', 'Power both generators with Medium Soul Cores', 'Activate the Large Soul Core and defeat Zicoatl', 'Take the Large Soul Core'],
-    hint: 'Return to the entrance after powering both generators. Travel to the Jungle Ruins after the fight.'
+    hint: 'Return to the entrance to fight Zicoatl. Take the Large Soul Core back to the Stone Altar in the Jungle Ruins.'
   },
   {
     id: 'jungle-altar', name: 'Jungle Ruins · Return', type: 'Required',
@@ -56,25 +56,26 @@ const act3 = [
     hint: 'Take the newly opened entrance to the Matlan Waterways.'
   },
   {
-    id: 'matlan-waterways', name: 'The Matlan Waterways', type: 'Required',
+    id: 'matlan-waterways', name: 'The Matlan Waterways', type: 'Required', beacon: true,
     tasks: ['Step on the pressure pads to drain the canals', 'Reach the final canal'],
-    hint: 'Watch for the side path to Azak Bog. Return to the Ziggurat when finished.'
+    hint: 'The last canal is already drained. Look for the Azak Bog exit here in the Waterways before returning to the Ziggurat.'
   },
   {
     id: 'azak-bog', name: 'Azak Bog', type: 'Explore', branch: 'matlan-waterways',
     tasks: ['Defeat Ignagduk, the Bog Witch', 'Consume the Gemrot Skull'],
     reward: '+30 Spirit',
-    hint: 'Look for the arena in the northeast. Take the spear to Servi for a charm.'
+    hint: 'Search the far edge of the bog for Ignagduk’s arena. Bring her spear to Servi in town for a charm.'
   },
   {
     id: 'ziggurat-lower', name: 'Ziggurat Encampment · Lower level', type: 'Rush',
     tasks: ['Speak to Alva downstairs and enter the Drowned City'],
-    hint: 'Use the lower exit this time.'
+    hint: 'Take the stairs down to Alva. The lower exit leads to the Drowned City.'
   },
   {
     id: 'drowned-city', name: 'The Drowned City', type: 'Rush',
-    tasks: ['Find the Apex of Filth waypoint'],
-    hint: 'Bookmark the Apex before taking the Molten Vault detour. Skip the Drowned Quarters.'
+    summary: 'Find the Apex waypoint and the path to the Molten Vault',
+    tasks: ['Find the Apex of Filth waypoint', 'Find the path to the Molten Vault'],
+    hint: 'Activate the waypoint inside the Apex, then return to the Drowned City for the Vault entrance. The Vault is optional if you already have the Forgemaster’s Bench.'
   },
   {
     id: 'molten-vault', name: 'The Molten Vault', type: 'Optional', branch: 'drowned-city', returnTo: 'apex-of-filth',
@@ -106,7 +107,7 @@ const act3 = [
     id: 'aggorat', name: 'Aggorat', type: 'Explore',
     tasks: ['Collect a Sacrificial Heart in Utzaal or Aggorat', 'Place it on the altar and use the Sacrificial Dagger'],
     reward: '+2 Passive Skill Points',
-    hint: 'Search northeast for the altar, then head northwest to the Black Chambers.'
+    hint: 'Follow the chanting toward the Worship Platform. Check the side passage for the Sacrificial Dais before taking the stairs to the Black Chambers.'
   },
   {
     id: 'black-chambers', name: 'The Black Chambers', type: 'Required',
@@ -172,13 +173,13 @@ const act4 = [
   {
     id: 'volcanic-warrens', name: 'Volcanic Warrens', type: 'Required',
     tasks: ['Defeat Krutog, Lord of Kin', 'Open Matiki’s cage', 'Speak to Matiki aboard the ship'],
-    hint: 'Free Matiki before leaving. He opens the way to the Eye of Hinekora.'
+    hint: 'Look for Krutog at the Tyrant Throne. Speak to Matiki on the ship after freeing him to unlock the Eye of Hinekora.'
   },
   {
     id: 'eye-hinekora', name: 'Eye of Hinekora', type: 'Explore',
     tasks: ['Speak to Matiki and use the well', 'Complete the Tests of Mettle for Kaom, Maata and Rakiata', 'Pay respects at Navali’s Rest and speak to Navali'],
     reward: '5% increased Maximum Mana',
-    hint: 'Look for the altar in the Silent Hall before entering the Halls of the Dead.'
+    hint: 'Find Matiki at the well. After the tests, use the Silent Hall altar and speak to Navali before entering the Halls of the Dead.'
   },
   {
     id: 'halls-dead', name: 'Halls of the Dead', type: 'Explore',

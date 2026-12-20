@@ -1,6 +1,6 @@
 import { moving, toggleWind } from './wind.js'
+import { inferProgress } from './progress.js'
 const key = 'poe2-speedrun-helper.profiles.v1'
-const empty = name => ({ name, act: 0, position: {}, checks: {}, picks: {}, focus: false })
 const record = value => value && typeof value === 'object' && !Array.isArray(value)
 const validName = name => typeof name === 'string' && name.trim() && name.length <= 32 &&
   !/[<>\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(name)
@@ -8,6 +8,11 @@ const validName = name => typeof name === 'string' && name.trim() && name.length
 export function profiles(zones, onSwitch) {
   const byId = new Map(zones.map(zone => [zone.id, zone]))
   const isAct = value => Number.isInteger(value) && value >= 0 && value < 6
+  const route = zones.filter(zone => isAct(zone.act))
+  const empty = name => ({
+    name, act: 0, position: {}, checks: {}, picks: {}, focus: false,
+    progress: route[0].id, beacons: {}
+  })
 
   // Rebuild from known fields so a backup cannot introduce arbitrary object keys.
   function decode(data, recover) {
@@ -36,6 +41,10 @@ export function profiles(zones, onSwitch) {
       if (flags.length > zone.tasks.length) invalid()
       profile.checks[id] = flags.slice(0,zone.tasks.length).map(Boolean)
     }
+    // Before progress markers, the Drowned City waypoint completed the area.
+    // Keep that completion, but never infer a beacon from an area check.
+    const city = profile.checks['drowned-city']
+    if (data.progress === undefined && city?.length === 1 && city[0]) city.push(true)
     for (const [id, values] of Object.entries(data.picks)) {
       const choices = byId.get(id)?.choices
       const groups = !choices ? [] : Array.isArray(choices[0]) ? choices : [choices]
@@ -46,6 +55,18 @@ export function profiles(zones, onSwitch) {
         invalid()
         return ''
       })
+    }
+    if (data.beacons !== undefined) {
+      if (!record(data.beacons)) invalid()
+      else for (const [id, lit] of Object.entries(data.beacons)) {
+        if (byId.get(id)?.beacon !== true || typeof lit !== 'boolean') { invalid(); continue }
+        profile.beacons[id] = lit
+      }
+    }
+    if (isAct(byId.get(data.progress)?.act)) profile.progress = data.progress
+    else {
+      if (data.progress !== undefined) invalid()
+      profile.progress = inferProgress(profile, route)
     }
     return profile
   }

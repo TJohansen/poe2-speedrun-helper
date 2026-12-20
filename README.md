@@ -21,11 +21,15 @@ Press <kbd>F</kbd> to switch views. In Focus mode, use <kbd>←</kbd> and <kbd>�
 
 ## Plan the next act
 
-**Overview** shows the whole act. Filter by **Rush**, **Explore**, **Required** or **Optional**, and hide areas you’ve finished. Open **Rewards** from either view to see which bonuses you’re missing and jump straight to the area that grants them.
+**Overview** shows the whole act. Filter by **Rush**, **Explore**, **Required** or **Optional**, and hide areas you’ve finished. In Act III, track the six Vaal Beacons separately from area completion.
+
+Open **Rewards → Character bonuses** to compare your checked bonuses with what you can earn up to your current area. Select a missing upgrade to jump to its source.
 
 ![Act III overview with Jungle Ruins highlighted and completed areas checked off](design/overview.jpg)
 
 ## Pick up where you left off
+
+The diamond below an act marks your place as you browse. Choose **Resume** to jump back, or **Set as current area** to move the marker.
 
 Create a profile for each character. Progress saves in your browser, with no account or tracking. To take a character to another device, choose **Export JSON** in the character menu, then **Import JSON** on the new device. [How saves and privacy work](PRIVACY.md)
 
