@@ -34,12 +34,12 @@ const act1 = [
   {
     id: 'grelwood-return', name: 'The Grelwood · Return', type: 'Required',
     tasks: ['Take the Runed Spikes back to the Tree of Souls.', 'Break the three seals and talk to Una.'],
-    hint: 'Head for the Grim Tangle once the Hooded One is free.'
+    hint: 'Once the Hooded One is free, go straight to the Grim Tangle. You can summon Una at the roots there.'
   },
   {
     id: 'grim-tangle', name: 'The Grim Tangle', type: 'Rush',
     tasks: ['Summon Una to clear the roots.', 'Reach the Cemetery of the Eternals.'],
-    hint: 'Follow the coffins toward the cemetery. Skip the optional druid.'
+    hint: 'Follow the coffins to the cemetery. The mushroom trail leads to an optional druid fight.'
   },
   {
     id: 'cemetery', name: 'Cemetery of the Eternals', type: 'Required',
@@ -71,7 +71,7 @@ const act1 = [
     id: 'hunting-grounds', name: 'Hunting Grounds', type: 'Explore',
     tasks: ['Defeat the Crowbell.', 'Read the Book of Specialisation.'],
     reward: '+2 Passive Skill Points',
-    hint: 'Follow the blood trails to the boss. Find Freythorn before leaving for the farms.'
+    hint: 'Blood trails lead to the Crowbell. Complete the small ritual and follow the locusts to Freythorn. A road sign points to Ogham Farmlands.'
   },
   {
     id: 'freythorn', name: 'Freythorn', type: 'Explore', branch: 'hunting-grounds',
@@ -144,7 +144,7 @@ const act2 = [
   {
     id: 'mastodon-badlands', name: 'Mastodon Badlands', type: 'Rush',
     tasks: ['Find the entrance to the Bone Pits.'],
-    hint: 'Skip the side encounters unless you want to unlock the Well of Souls.'
+    hint: 'For the Well of Souls detour, follow cracks in the ground to the Lightless Passage. Otherwise head for the Bone Pits.'
   },
   {
     id: 'lightless-passage', name: 'Lightless Passage', type: 'Optional', branch: 'mastodon-badlands',
@@ -188,7 +188,7 @@ const act2 = [
     tasks: ['Activate three Ancient Seals.', 'Place the Sun and Kabala Clan Relics at the altar.', 'Choose an Ancient Vows bonus.'],
     reward: '+1 Charm Slot',
     choices: ['30% increased Charm Charges gained', '30% increased Charm Effect Duration'],
-    hint: 'Look for buried titan heads near seal paths. Check side paths for the relic altar.'
+    hint: 'Each buried titan head marks a canyon with a seal at the far end. Check side paths off these canyons for the Relic Altar.'
   },
   {
     id: 'titan-grotto', name: 'The Titan Grotto', type: 'Required',
@@ -198,7 +198,7 @@ const act2 = [
   {
     id: 'vastiri-horn', name: 'The Ardura Caravan · Horn', type: 'Required',
     tasks: ['Collect the Horn of the Vastiri and speak to Asala.', 'Travel to Traitor’s Passage and sound the horn on deck.', 'Speak to Asala and travel to Deshar.'],
-    hint: 'Stay aboard the caravan to clear the sandstorm.'
+    hint: 'Select Traitor’s Passage on the Desert Map. Stay aboard and go up to the top deck to sound the horn.'
   },
   {
     id: 'deshar', name: 'Deshar', type: 'Explore',

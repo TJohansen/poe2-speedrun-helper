@@ -14,7 +14,7 @@ export const late = [
     {
       id: 'slums-of-theopolis', name: 'Slums of Theopolis', type: 'Rush',
       tasks: ['Pass the Orphanage and enter The Cisterns.'],
-      hint: 'No waypoint here. Reach the next one before returning to town.'
+      hint: 'The Slums have no waypoint. Go just past the Orphanage and activate the waypoint in the Cisterns before returning to town.'
     },
     {
       id: 'cisterns', name: 'The Cisterns', type: 'Explore',
@@ -31,7 +31,7 @@ export const late = [
       id: 'grand-arena', name: 'The Grand Arena', type: 'Explore', branch: 'plaza-of-patrons',
       tasks: ['Defeat Thrax at the Dais of Valour.', 'Pick up Veronica and return her to Cedrus in The Hideaway.', 'Read the Book of Specialisation.'],
       reward: '+2 Passive Skill Points',
-      hint: 'Waypoint back to Plaza of Patrons after the hand-in.'
+      hint: 'After giving Veronica to Cedrus, return to the Plaza of Patrons waypoint. The Eternal Pantheon entrance is beside the Reverent Fountain.'
     },
     {
       id: 'eternal-pantheon', name: 'Eternal Pantheon', type: 'Required',
@@ -41,7 +41,7 @@ export const late = [
     {
       id: 'hallowed-tombs', name: 'The Hallowed Tombs', type: 'Rush',
       tasks: ['Find the root-covered stairs to the Blighted Crypt.'],
-      hint: 'Check near a checkpoint. Return here for the Gardens of Cecilia exit.'
+      hint: 'Look beside a checkpoint for stairs wrapped in tree roots. After the Crypt, return to the Tombs for the Gardens of Cecilia exit.'
     },
     {
       id: 'blighted-crypt', name: 'Blighted Crypt', type: 'Explore', branch: 'hallowed-tombs',
@@ -111,7 +111,7 @@ export const late = [
       id: 'asala-dream', name: 'Asala’s Dream', type: 'Required', branch: 'corrupted-expanse',
       tasks: ['Defeat Asala in the Dream of Worship.', 'Open the cocoon and talk to Asala.'],
       reward: 'Gambling vendor',
-      hint: 'For a free Unique, find Kaladi beside the waterfall near a checkpoint.'
+      hint: 'Look for a waterfall near a checkpoint. The entrance beside it leads to Kaladi, who offers a free Unique.'
     },
     {
       id: 'doryani-dream', name: 'Doryani’s Dream', type: 'Required', branch: 'corrupted-expanse',
@@ -129,7 +129,7 @@ export const late = [
       id: 'oriana-dream', name: 'Oriana’s Dream', type: 'Required',
       tasks: ['After all three rescues, speak to the Hooded One in the Expanse.', 'Hear Oriana’s story.', 'Defeat Oriana in the Church of the Fractured.', 'Wait for her speech to end and read the Book of Specialisation.'],
       reward: '+2 Passive Skill Points',
-      hint: 'Enter beside the Expanse waypoint. Leave through the broken church wall.'
+      hint: 'The entrance is beside the Corrupted Expanse waypoint. Wait for the book to drop after Oriana’s speech, then leave through the broken church wall.'
     },
     {
       id: 'domain-of-the-beast', name: 'Domain of the Beast', type: 'Rush',

@@ -1,4 +1,7 @@
 const icons = {
+  bookmark:'<path d="M5 3h14v18l-7-5-7 5z"/><path d="m12 6 2.5 3-2.5 3-2.5-3z" fill="currentColor" stroke="none"/>',
+  resume:'<path d="M8 3 3 8l5 5M3 8h11a6 6 0 0 1 0 12H9" stroke-width="1.9"/>',
+  crystal:'<path d="M12 1 19 9l-7 14L5 9Z" fill="#621e2a" stroke="#ff9986" stroke-width="1"/><path d="M12 1 9 10l3 13 3-13Z" stroke="none" fill="#ff665d"/><path d="m12 1 3 9 4-1ZM12 23 9 10l-4-1Z" stroke="none" fill="#dd3746"/><path d="m12 1 1 9-1 9-1-9Z" stroke="none" fill="#ffe1c6"/>',
   Explore: '<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z" fill="currentColor"/>',
   Rush: '<path d="m4 6 6 6-6 6m9-12 6 6-6 6" stroke-width="2"/>',
   Optional:'<path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>',

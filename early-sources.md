@@ -6,4 +6,6 @@ The [Act 1](https://github.com/domistae/poe2-leveling/blob/03ec81a0b046274be739f
 
 The route covers campaign progression, permanent upgrades and selected detours. It skips Varric’s league objectives and minor loot rooms. Both tombs are required and interchangeable. Act 2 runs the Bone Pits and Keth before the Valley so both relics are available. The trial branches from the caravan when the route recommends running it. Balbala is the suggested way to get a Barya, and the Watchful Twins are an alternative. Guides disagree about an initial Halani Gates visit, so the caravan hint includes it if needed.
 
+The Hunting Grounds hint uses the Act 1 guide’s separate trails for the Crowbell and Freythorn. Its road sign marks the Ogham Farmlands exit. The Act 2 guide describes the cracked ground leading to the Lightless Passage, the canyon entrances by buried titan heads and the horn location aboard the caravan.
+
 These are community checks on December 20, 2026. Official pages were inaccessible and the route has not been tested in game. Treat landmark cues as guidance for procedural maps.

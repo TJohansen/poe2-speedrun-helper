@@ -27,7 +27,7 @@ function layout(zones) {
   return { nodes, columns, depth }
 }
 
-export function renderTimeline(container, zones, currentId, isDone, select) {
+export function renderTimeline(container, zones, currentId, isDone, select, progressId) {
   const focused = container.contains(document.activeElement)
   observers.get(container)?.disconnect()
   container.replaceChildren()
@@ -95,6 +95,11 @@ export function renderTimeline(container, zones, currentId, isDone, select) {
     button.setAttribute('aria-label', [
       zone.name, level && 'Side trip from ' + from.zone.name, done && 'Completed'
     ].filter(Boolean).join(', '))
+    if (zone.id === progressId) {
+      button.classList.add('is-progress')
+      button.title = 'Your progress · ' + zone.name
+      button.setAttribute('aria-description', 'Your campaign progress')
+    }
     button.classList.toggle('tl-done', done)
     button.addEventListener('click', () => select(zone.id))
     track.append(button)
