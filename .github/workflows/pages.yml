@@ -1,4 +1,4 @@
-name: Publish Exile’s Path
+name: Build and check Exile’s Path
 on:
   push:
     branches: [main]
@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: read
+  pages: read
 
 concurrency:
   group: github-pages
@@ -13,6 +14,8 @@ concurrency:
 
 jobs:
   build:
+    outputs:
+      source: ${{ steps.pages.outputs.source }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -27,8 +30,30 @@ jobs:
         with:
           path: _site
 
+      - name: Check Pages publishing source
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '"source=" + .build_type, "url=" + .html_url, "branch=" + (.source.branch // "")' >> "$GITHUB_OUTPUT"
+
+      # In branch mode GitHub publishes gh-pages with its own workflow.
+      # Check against that release, since main can contain unreleased changes.
+      - name: Verify the published homepage and app
+        if: steps.pages.outputs.source == 'legacy'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SITE_URL: ${{ steps.pages.outputs.url }}
+          SOURCE_BRANCH: ${{ steps.pages.outputs.branch }}
+        run: |
+          for file in index.html app.js; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$file?ref=$SOURCE_BRANCH" > "$RUNNER_TEMP/$file"
+            curl --fail --silent --show-error --location --retry 3 "${SITE_URL%/}/$file" -o "$RUNNER_TEMP/live-$file"
+            cmp "$RUNNER_TEMP/$file" "$RUNNER_TEMP/live-$file"
+          done
+
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.source == 'workflow'
     needs: build
     runs-on: ubuntu-latest
     permissions:

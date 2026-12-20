@@ -5,6 +5,8 @@
   and when to stay for a permanent upgrade.
 </p>
 
+<p align="center"><a href="https://tjohansen.github.io/poe2-speedrun-helper/"><strong>Open Exile’s Path →</strong></a></p>
+
 <p align="center">
   <strong>6 acts</strong> &nbsp; ◆ &nbsp; <strong>115 stops</strong> &nbsp; ◆ &nbsp; <strong>24 passive skill points</strong> &nbsp; ◆ &nbsp; <strong>100 Spirit</strong>
 </p>
