@@ -34,8 +34,9 @@ export function renderTimeline(container, zones, currentId, isDone, select) {
   if (!zones.length) return
   const { nodes, columns, depth } = layout(zones)
   const width = columns * 100
-  const height = depth > 1 ? 180 : 162
-  const base = depth ? height - 60 : 63
+  // Reserve the same space for nested branches and wrapped labels in every act.
+  const base = 120
+  const height = base + 72
 
   container.innerHTML = `
     <nav class="tl" aria-label="Zone timeline">
@@ -48,7 +49,7 @@ export function renderTimeline(container, zones, currentId, isDone, select) {
       <button class="tl-arrow" type="button" aria-label="Scroll to later zones"></button>
     </nav>`
   const [prev, viewport, next] = container.firstElementChild.children
-  container.firstElementChild.style.setProperty('--axis', base + 'px')
+  container.style.setProperty('--axis', base + 'px')
   const track = viewport.firstElementChild
   const svg = track.firstElementChild
   track.style.setProperty('--columns', columns)

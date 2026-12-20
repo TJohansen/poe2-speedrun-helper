@@ -103,15 +103,17 @@ article:hover{background-color:#c1f8ff07}
 .nothing{padding:60px 0;text-align:center}
 .nothing button{display:inline-flex}
 footer{margin:48px 0 0;color:var(--muted);font-size:13px;padding-bottom:28px}
-/* The area view keeps the route below the objectives even on short screens. */
+/* Keep actions and the route anchored. Only long area descriptions need to scroll. */
 body:not(.focus) #timeline,.focus #overview{display:none}
-.focus{min-height:100svh;display:flex;flex-direction:column;background:#030607}
-.focus main{display:flex;flex:1;flex-direction:column}
+.focus{height:100svh;min-height:540px;display:flex;flex-direction:column;background:#030607}
+.focus header{flex:none}
+.focus main{display:flex;flex:1;min-height:0;flex-direction:column}
 .focus #scene{position:fixed;height:100svh}
 .focus #land{width:max(100vw,177.7svh);right:0;top:30%;transform:translateY(-30%)}
 .focus #scene:after{background:linear-gradient(#010304aa,transparent 20%,transparent 62%,#020507e6),linear-gradient(90deg,#000a,transparent 75%)}
-.focus #hero{flex:1;height:auto;align-items:stretch;padding:clamp(24px,6svh,100px) 4.4vw 16px}
-.focus .chapter{display:flex;flex-direction:column;max-width:min(61vw,950px);text-shadow:0 2px 5px black}
+.focus #hero{flex:1;min-height:0;height:auto;align-items:stretch;padding:clamp(16px,calc(10svh - 44px),6svh) 4.4vw 8px}
+.focus .chapter{display:flex;flex-direction:column;padding-bottom:0;max-width:min(61vw,950px);text-shadow:0 2px 5px black}
+.focus-info{overflow:auto;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--accent) 55%,transparent) transparent;padding:4px 10px;margin:-4px -10px 0}
 .eyebrow span{opacity:.8}
 .focus h1{--size:min(6.1vw,11svh,100px);font-size:var(--size);line-height:var(--size);margin:10px 0 20px}
 .focus h1.long{font-size:min(var(--size),4.6vw,72px)}
@@ -122,22 +124,26 @@ body:not(.focus) #timeline,.focus #overview{display:none}
 input:checked+.square+span{color:#bccacb}
 .focus .objectives{font-size:clamp(18px,1.6vw,32px)}
 .focus .objectives label{gap:1em}
+@media(min-width:741px){
+ .focus .objectives .choice{grid-template-columns:1fr 1fr;gap:4px 16px}
+ .focus .choice small{grid-column:2}
+}
 .focus .square{width:1.04em;height:1.04em;border:2px solid #f1ede4}
 .focus .benefit{margin:2.4vh 0 1vh;gap:15px;font:clamp(26px,2.1vw,42px) Ogham;text-shadow:0 0 15px #53e3fe69,0 2px 3px #000}
 .focus .benefit i{width:2.15em;height:2.15em}
 .objectives .choice{display:grid;gap:6px;font-size:15px;min-width:0;color:var(--accent)}
 .choice small:empty{display:none}
 select,.profile-form input{background:#0e191c;border:1px solid #516263;padding:9px;color:var(--ink);min-width:0;width:100%}
-details{margin:16px 0 24px;font-size:15px;color:#d4dedd}
+details{margin:16px 0 0;font-size:15px;color:#d4dedd}
 summary{cursor:pointer;gap:9px;width:max-content}
 summary::-webkit-details-marker{display:none}
 summary:hover{color:var(--accent)}
 summary .icon:last-child{width:16px}
 details p{max-width:52ch;margin-top:8px}
-.steps{gap:25px;margin-top:auto}
+.steps{flex:none;gap:25px;margin-top:auto;padding-top:12px}
 .steps .primary{font-size:clamp(17px,1.5vw,30px);min-height:2.95em;gap:1.2em;padding:0 2em}
 .skip{color:#d3dede;text-shadow:0 1px 5px black}
-#timeline{min-height:180px;padding:0 1.5vw}
+#timeline{flex:none;height:calc(var(--axis) + max(90px,10.65svh));padding:0 1.5vw}
 dialog{width:min(92vw,610px);max-height:85svh;background:linear-gradient(150deg,#122025,#070d0f);border:1px solid #819298;padding:32px;color:var(--ink);box-shadow:0 24px 100px #000c}
 dialog::backdrop{background:#010405bc;backdrop-filter:blur(5px)}
 body:has(dialog[open]){overflow:hidden}
@@ -190,6 +196,19 @@ h3{margin:32px 0 12px;letter-spacing:.12em}
  .focus #land{width:max(100%,138svh)}
  .focus .chapter{max-width:72vw}
 }
+@media(max-height:900px){
+ .focus h1{--size:min(6.1vw,8svh);margin-bottom:12px}
+ .focus .objectives{font-size:clamp(17px,1.55vw,2.6svh)}
+ .focus .objectives label{padding:4px 0}
+ .focus .benefit{margin:10px 0 4px;font-size:clamp(23px,2vw,3.2svh)}
+ .focus .benefit i{width:1.75em;height:1.75em}
+ .focus .return,details{margin:8px 0 0}
+}
+@media(max-height:800px){
+ .focus h1{margin:6px 0 8px}
+ .focus .objectives{line-height:1.35}
+ .focus .benefit{margin:6px 0 0}
+}
 @media(max-width:740px){
  :root{--edge:5vw;--top:107px;--banner:365px}
  header{display:grid;grid-template-columns:1fr auto;grid-template-rows:59px 48px;gap:0;padding:0 var(--edge)}
@@ -227,13 +246,13 @@ h3{margin:32px 0 12px;letter-spacing:.12em}
  .focus #land{width:max(100vw,105svh);top:0;transform:none;right:0}
  .focus #scene:after{background:linear-gradient(180deg,#000a,transparent 25%,#030607f5 53%,#030607),linear-gradient(90deg,#0009,transparent)}
  .focus .chapter{max-width:100%;min-width:0}
- .focus #hero{padding:clamp(40px,calc(43svh - 125px),244px) var(--edge) 12px}
+ .focus #hero{padding:clamp(14px,calc(55svh - 333px),244px) var(--edge) 8px}
  .focus h1,.focus h1.long{font-size:min(10vw,58px);line-height:1;margin-bottom:14px}
  .focus .objectives{font-size:16px}
  .focus .benefit{font-size:23px;margin-top:10px}
  .steps{gap:16px;font-size:13px}
  .steps .primary{font-size:15px;padding:0 18px;gap:12px}
- #timeline{padding:0}
+ #timeline{height:calc(var(--axis) + max(90px,11svh) + env(safe-area-inset-bottom));padding:0}
  dialog{padding:26px 16px;font-size:14px}
  h2{font-size:34px}
  .reward-link{grid-template-columns:22px 1fr}

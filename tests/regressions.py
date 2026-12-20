@@ -156,6 +156,38 @@ def navigation(page):
     page.close()
 
 
+def stable_timeline(page):
+    page.goto(URL)
+    page.click('[data-mode]')
+    page.evaluate("document.fonts.ready")
+    for width, height in [(2560, 1329), (1280, 720), (390, 844)]:
+        page.set_viewport_size(dict(width=width, height=height))
+        # Include a nested path, a wrapped stop name and the longest reward form.
+        positions = page.evaluate("""() => {
+          const rect = selector => document.querySelector(selector).getBoundingClientRect()
+          return [[0,'Clearfell'], [0,'Clearfell Encampment · Departure'],
+                  [1,'The Well of Souls'], [3,'Halls of the Dead']].map(([act,name]) => {
+            document.querySelector('button[data-act="' + act + '"]').click()
+            Array.from(document.querySelectorAll('.tl-stop')).find(b => b.textContent === name).click()
+            const marker = rect('.tl-stop:not(.tl-side,.tl-mid) i')
+            const text = rect('.tl-stop[aria-current] span')
+            const track = rect('.tl-scroll')
+            if (text.bottom > track.bottom || text.top < track.top) throw Error(name)
+            return [marker.y + marker.height/2, rect('.steps .primary').y]
+          })
+        }""")
+        assert all(pair == positions[0] for pair in positions), (width, positions)
+        axis, button = positions[0]
+        assert button < axis <= height - 89
+        if width == 2560:
+            assert abs(axis * .8 - 950) < 2
+        page.click('summary')
+        page.wait_for_function("""() => document.querySelector('details p').getBoundingClientRect().bottom
+            <= document.querySelector('.steps').getBoundingClientRect().top + 1""")
+        assert page.locator('.steps .primary').bounding_box()['y'] == button
+    page.close()
+
+
 def failed_save(page):
     page.add_init_script("Storage.prototype.setItem = () => { throw new Error('quota') }")
     page.goto(URL)
@@ -200,6 +232,7 @@ with sync_playwright() as pw:
     recovery(new_page())
     privacy(new_page())
     navigation(new_page())
+    stable_timeline(new_page())
     failed_save(new_page(390,600))
     artwork(new_page(1920,1080))
     assert not errors, errors
