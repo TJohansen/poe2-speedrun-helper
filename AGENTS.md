@@ -77,3 +77,17 @@ at the same origin and reload. Verify existing progress and a new edit.
   Add new runtime files to the script’s allowlist. For branch publishing,
   include `.nojekyll` alongside the build output and preserve branch history.
 - Verify the deployment finished and the live files match the intended release.
+
+## Maintaining these instructions
+
+- Treat `AGENTS.md` as a living document. After significant changes, consider
+  whether future contributors would benefit from updated guidance.
+- When an improvement is identified, explain what should change, why it
+  matters, and propose the exact wording to the user.
+- **Never add, modify or remove instructions without explicit user approval.**
+  Approval of an unrelated development task does not grant permission to
+  change these instructions.
+- This rule also applies to other instruction files and to changes to this
+  rule itself.
+- Keep approved instructions concise, relevant and free of private information.
+- Mention any approved instruction changes in the completion summary.
