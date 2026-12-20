@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e11">
+  <title>Exile’s Path · Path of Exile 2 Campaign Companion</title>
+  <link rel="icon" href="art/mark.svg">
+  <link rel="preload" href="art/exile.webp" as="image">
+  <link rel="preload" href="art/previews.webp" as="image">
+  <link rel="modulepreload" href="profiles.js">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="timeline.css">
+  <link rel="stylesheet" href="profiles.css">
+  <link rel="stylesheet" href="scene.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div id="scene" aria-hidden="true">
+    <div id="land"><div id="exile"><canvas id="cloth" hidden></canvas></div></div>
+    <canvas id="weather" data-act="1"></canvas>
+  </div>
+  <header>
+    <button id="brand" aria-label="Exile’s Path overview"><img src="art/mark.svg" alt="">Exile’s Path</button>
+    <i class="rule"></i>
+    <nav id="acts" aria-label="Campaign acts"></nav>
+    <i class="rule"></i>
+    <div id="tools"></div>
+  </header>
+  <main>
+    <section id="hero"></section>
+    <section id="overview" aria-label="Area checklist">
+      <div id="filters"></div>
+      <div id="list"></div>
+      <footer>Exile’s Path &ensp;·&ensp; Unofficial Path of Exile 2 companion <button id="help">Guide &amp; sources</button><button id="privacy">Privacy</button></footer>
+    </section>
+    <section id="timeline"></section>
+  </main>
+  <dialog></dialog>
+  <div id="notice" role="status"></div>
+  <noscript>Enable JavaScript to use the campaign checklist.</noscript>
+</body>
+</html>

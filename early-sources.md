@@ -1,0 +1,9 @@
+# Acts 1 and 2 route notes
+
+The [Act 1](https://github.com/domistae/poe2-leveling/blob/03ec81a0b046274be739f516efcbcba4857d491e/poe2_act1_guide.html) and [Act 2](https://github.com/domistae/poe2-leveling/blob/03ec81a0b046274be739f516efcbcba4857d491e/poe2_act2_guide.html) community guides supply the main route and landmark cues. The [P4wnyhof route](https://github.com/P4wnyhof/p4wny-poe2-companion/blob/631a893178ef6e7eba7e75145623ea25a07b15c4/data/route.json) corroborates the five Act 1 rewards, the two Act 2 books, the relics, the shrine and the option to delay the trial. Both guides share similar material.
+
+[Path of Building 0.27.0](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/v0.27.0/src/TreeData/1_0/tree.lua) confirms the Head of the Winter Wolf, Gembloom Skull, Candlemass’ Essence, Sisters of Garukhan and Clan Relics effects. Its 1.0 tree supports the two 30% charm choices in the supplied checklist. The [community area list](https://github.com/gi2k15/poe2-overlay/blob/0b9dd6e6df300e0d021f94f239f7901c62363355/data/areas.json) distinguishes the Dreadnought’s Wake from the Dreadnought. The Heart of Keth is a separate navigation step in the guides but is grouped with Buried Shrines in some area lists.
+
+The route covers campaign progression, permanent upgrades and selected detours. It skips Varric’s league objectives and minor loot rooms. Both tombs are required and interchangeable. Act 2 runs the Bone Pits and Keth before the Valley so both relics are available. The trial branches from the caravan when the route recommends running it. Balbala is the suggested way to get a Barya, and the Watchful Twins are an alternative. Guides disagree about an initial Halani Gates visit, so the caravan hint includes it if needed.
+
+These are community checks on December 20, 2026. Official pages were inaccessible and the route has not been tested in game. Treat landmark cues as guidance for procedural maps.

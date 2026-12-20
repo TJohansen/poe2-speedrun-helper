@@ -1,0 +1,68 @@
+#profile[aria-expanded="true"] { color:var(--accent) }
+#profile[aria-expanded="true"] .icon:last-child { transform:rotate(180deg) }
+.profile-menu {
+  position:absolute;
+  z-index:20;
+  width:min(280px, calc(100vw - 28px));
+  padding:7px;
+  overflow:auto;
+  overscroll-behavior:contain;
+  font-size:14px;
+  border:1px solid #53666b;
+  background:linear-gradient(140deg, #142329, #080f13 80%);
+  box-shadow:0 18px 44px #000b, inset 0 1px #d8f7ff21;
+}
+.profile-menu .profile-list {
+  display:block;
+  max-height:32svh;
+  overflow:auto;
+  padding-bottom:6px;
+  margin-bottom:6px;
+  border-bottom:1px solid var(--line);
+}
+.profile-menu button {
+  display:flex;
+  width:100%;
+  align-items:center;
+  gap:12px;
+  min-height:42px;
+  padding:8px 12px;
+  text-align:left;
+}
+.profile-menu button:focus-visible { outline-offset:-2px }
+.profile-menu button:hover, .profile-menu button[aria-checked=true] {
+  background:var(--tint);
+  color:var(--accent);
+}
+.profile-menu button span, .delete-prompt { overflow-wrap:anywhere }
+.profile-menu small { margin-left:auto; font-size:13px; color:var(--muted) }
+.profile-menu button::before {
+  content:'';
+  display:block;
+  flex:none;
+  width:16px;
+  height:16px;
+  background:currentColor;
+  mask:var(--glyph) center/contain no-repeat;
+}
+.profile-menu [role=menuitemradio]::before {
+  box-sizing:border-box;
+  width:8px;
+  height:8px;
+  margin:0 4px;
+  border:1px solid currentColor;
+  transform:rotate(45deg);
+}
+.profile-menu [aria-checked=false]::before { background:transparent; color:var(--muted) }
+.profile-menu [data-action=new] { --glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath stroke='black' stroke-width='2' d='M2 10H18M10 2V18'/%3E%3C/svg%3E") }
+.profile-menu [data-action=edit] { --glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath stroke='black' stroke-width='1.6' fill='none' d='M2 18L3 13L14 2L18 6L7 17ZM12 4L16 8'/%3E%3C/svg%3E") }
+.profile-menu [data-action=import] { --glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath stroke='black' stroke-width='1.8' fill='none' d='M2 13V18H18V13M10 1V13M5 8L10 13L15 8'/%3E%3C/svg%3E") }
+.profile-menu [data-action=export] { --glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath stroke='black' stroke-width='1.8' fill='none' d='M2 13V18H18V13M10 14V2M5 7L10 2L15 7'/%3E%3C/svg%3E") }
+.profile-menu .profile-status { margin:6px 12px; font-size:13px }
+.profile-status, dialog [data-action=delete], dialog [data-action=confirm-delete] { color:#ffb69f }
+dialog [data-action=delete] { margin-top:16px }
+dialog:has(.profile-form), dialog:has(.delete-prompt) { width:min(92vw,460px) }
+.profile-form input { flex:1 1 140px }
+.profile-menu [data-action=wind] { margin-top:6px;border-top:1px solid var(--line) }
+.profile-menu [data-action=wind]::before { border:1px solid currentColor;background:none;width:12px;height:12px;margin:1px; }
+.profile-menu [data-action=wind][aria-checked=true]::before { background:var(--accent);box-shadow:inset 0 0 0 2px #10191d }
