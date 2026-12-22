@@ -20,7 +20,7 @@ function claimed(zone, done, checked) {
 // Match only permanent campaign stats. Vendors, benches, trials, and
 // post-campaign boons have their own entries in All rewards.
 const stats = {
-  passives: { label: 'Passive skill points', match: /Passive Skill Points/, gem: 1 },
+  passives: { label: 'Weapon set passive points', match: /Passive Skill Points/, gem: 1 },
   spirit: { label: 'Spirit', match: /Spirit/, gem: 2 },
   cold: { label: 'Cold resistance', match: /Cold Resistance/, gem: 0, percent: true },
   lightning: { label: 'Lightning resistance', match: /Lightning Resistance/, gem: 5, percent: true },
@@ -86,7 +86,7 @@ function choiceLinks(zones, player, done, checked) {
       const selected = player.picks[z.id]?.[i]
       const collected = tattoos ? checked(z.id, i) : claimed(z, done, checked)
       if (!selected && !collected) return ''
-      const label = tattoos ? z.tasks[i].replace(/^Claim /, '') : z.id === 'valley-titans' ? 'Clan Relics' : z.reward
+      const label = tattoos ? z.choiceNames[i] : z.id === 'valley-titans' ? 'Clan Relics' : z.reward
       const value = options.includes(selected) ? selected : 'Record your choice'
       return `<span><strong>${label}</strong>${value}${collected ? '' : ' · Unchecked'}</span>`
     }).join('')
@@ -121,13 +121,13 @@ function characterBonuses({all, numerals, player, done, checked}) {
     ${choices ? `<section class="bonus-choices"><h3>Selected bonuses</h3>${choices}</section>` : ''}`
 }
 
-function allRewards({acts, all, regions, numerals, player, done, checked, beaconSection}) {
+function allRewards({acts, all, regions, numerals, player, done, checked, collectionSection}) {
   const { passives, spirit } = tally(all, player, done, checked)
   const expedition = boons.map(z => `
     <label><input type="checkbox" data-boon="${z.id}" ${checked(z.id,0)?'checked':''}>
       <span class="square">${icon('check')}</span><span>${z.name} · ${z.tasks[0]}</span></label>`).join('')
-  return `<p class="totals">${passives.collected} / ${passives.expected} passive points &ensp; · &ensp; ${spirit.collected} / ${spirit.expected} Spirit</p>
-    ${beaconSection}
+  return `<p class="totals">${passives.collected} / ${passives.expected} weapon set passive points &ensp; · &ensp; ${spirit.collected} / ${spirit.expected} Spirit</p>
+    ${collectionSection}
     ${acts.map((zones,i) => `<h3>Act ${numerals[i]} · ${regions[i]}</h3>`+zones.filter(z => z.reward).map(z => `
       <button data-go="${z.id}" class="reward-link">${claimed(z, done, checked)?icon('check'):'<i></i>'}
         <span>${z.name}</span>${reward(z)}<small>${player.picks[z.id]?.filter(Boolean).join(' · ') || ''}</small></button>`).join('')).join('')}

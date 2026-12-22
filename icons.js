@@ -1,6 +1,8 @@
 const icons = {
   bookmark:'<path d="M5 3h14v18l-7-5-7 5z"/><path d="m12 6 2.5 3-2.5 3-2.5-3z" fill="currentColor" stroke="none"/>',
   resume:'<path d="M8 3 3 8l5 5M3 8h11a6 6 0 0 1 0 12H9" stroke-width="1.9"/>',
+  map:'<path d="m2 5 6-3 8 3 6-3v17l-6 3-8-3-6 3Z" fill="#644323" stroke="#ffe0a0"/><path d="M8 2v17m8-14v17" stroke="#ddab66"/><path d="M4 16q2-8 9-4" stroke="#f5c67c" stroke-dasharray="1 3"/><path d="m14 8 5 5m0-5-5 5" stroke="#ffe8ae" stroke-width="2"/>',
+  blood:'<path d="M12 2C10 8 4 11 5 16a7 7 0 0 0 14 0c1-5-5-8-7-14Z" fill="#711e35" stroke="#ed95a2"/><path d="M9 16q0 2 3 3" stroke="#ffc4c4"/>',
   crystal:'<path d="M12 1 19 9l-7 14L5 9Z" fill="#621e2a" stroke="#ff9986" stroke-width="1"/><path d="M12 1 9 10l3 13 3-13Z" stroke="none" fill="#ff665d"/><path d="m12 1 3 9 4-1ZM12 23 9 10l-4-1Z" stroke="none" fill="#dd3746"/><path d="m12 1 1 9-1 9-1-9Z" stroke="none" fill="#ffe1c6"/>',
   Explore: '<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z" fill="currentColor"/>',
   Rush: '<path d="m4 6 6 6-6 6m9-12 6 6-6 6" stroke-width="2"/>',
@@ -20,8 +22,11 @@ export const icon = key => `<svg class="icon" aria-hidden="true" viewBox="0 0 24
 
 export function reward(zone) {
   if (!zone.reward) return ''
+  if (zone.reward === 'Goddess of Justice') {
+    return `<span class="benefit justice"><i aria-hidden="true"></i>${zone.reward}</span>`
+  }
   const index = [/Cold/i, /Passive/i, /Spirit/i, /Life/i, /Mana|Ascendancy/i, /Lightning/i, /Fire/i,
-    /access|vendor|bench|identification|Anvil/i, /draught|justice/i].findIndex(pattern => pattern.test(zone.reward))
+    /access|vendor|bench|identification|Anvil/i, /draught/i].findIndex(pattern => pattern.test(zone.reward))
   const n = index < 0 ? 4 : index
   return `<span class="benefit jewel${n}"><i style="background-position:${n%3*50}% ${Math.floor(n/3)*50}%"></i>${zone.reward}</span>`
 }

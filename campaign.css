@@ -33,46 +33,87 @@ article.active {box-shadow:inset 1px 0 color-mix(in srgb,var(--progress-color) 6
 .saved-place .icon {fill:color-mix(in srgb,currentColor 20%,transparent)}
 .extra :is(.saved-place,[data-set-progress]) {margin-top:6px}
 
-/* Optional Vaal encounters have their own counter and do not gate area completion. */
-.crystal {display:inline-flex; align-items:center; flex:none}
-.crystal:not(.lit) {opacity:.78; filter:saturate(.78)}
-.crystal.lit {filter:brightness(1.2) drop-shadow(0 0 5px #ff534a99)}
-.name .crystal .icon {font-size:21px}
-.beacon-task {display:flex; align-items:center; gap:12px}
-.beacon-task label {min-width:0}
-.beacon-task input:checked+.square {color:#310a0c; border-color:#ff9184; background:#ff9184}
-.beacon-task button,.beacon-count {
-  color:#ffb2a3; font:500 14px Inter; display:inline-flex; gap:6px;
+/* These side objectives are independent of area completion. */
+.beacons {--mark:#ffae9e}
+.maps {--mark:#f2ce8d}
+.acolytes {--mark:#eea2ad}
+.collection-icon {display:inline-flex; align-items:center; flex:none}
+.collection-icon:not(.found) {opacity:.74; filter:saturate(.65)}
+.collection-icon.found {filter:brightness(1.2) drop-shadow(0 0 4px color-mix(in srgb,var(--mark) 55%,transparent))}
+.name .collection-icon .icon {font-size:21px}
+.collection-task {display:flex; align-items:center; gap:12px}
+.collection-task label {min-width:0}
+.collection-task input:checked+.square {color:#260f0c; border-color:var(--mark); background:var(--mark)}
+.collection-task button,.collection-count {
+  color:var(--mark); font:500 14px Inter; display:inline-flex; gap:6px;
   min-height:34px; align-items:center; white-space:nowrap;
   font-variant-numeric:tabular-nums;
 }
-.beacon-task button {font-size:clamp(13px,.74em,18px)}
-.beacon-task button:hover,.beacon-count:hover {color:#ffe3d9}
-.beacon-count {margin-left:22px; vertical-align:middle}
-.beacon-count b {font-weight:500; margin-left:4px}
-.chapter>.primary:has(+.beacon-count) {display:inline-flex; vertical-align:middle; margin-bottom:0}
-.chapter>.primary+.beacon-count {margin-top:clamp(20px,1.8vw,34px)}
-.beacon-summary h3 {display:flex; align-items:center; gap:7px; color:#ffb2a3}
-.beacon-summary h3 span {margin-left:auto; font:500 14px Inter}
-.beacon-summary p,.beacon-guidance,.extra .beacon-guidance {font:14px/1.5 Inter; color:#e1c3b9; margin:5px 0 10px}
-.beacon-summary>div {display:grid; grid-template-columns:repeat(2,1fr); column-gap:24px}
-.beacon-summary button {
+.collection-task button {font-size:clamp(13px,.74em,18px)}
+.collection-task button:hover,.collection-count:hover {color:var(--ink)}
+.collection-count {margin-left:22px; vertical-align:middle}
+.collection-count b {font-weight:500; margin-left:4px}
+.chapter>.primary:has(+.collection-count) {display:inline-flex; vertical-align:middle; margin-bottom:0}
+.chapter>.primary+.collection-count {margin-top:clamp(20px,1.8vw,34px)}
+.collection-summary {margin:0; border-bottom:1px solid var(--line); font-size:14px}
+.collection-summary summary {width:100%; min-height:44px; gap:8px; color:var(--mark)}
+.collection-summary summary span {margin-left:auto; font-variant-numeric:tabular-nums}
+.collection-summary p,.objectives .collection-guidance,.objectives .league-note {
+  font:14px/1.5 Inter; color:#c4d0d1; margin:4px 0 12px;
+}
+.objectives .collection-guidance {color:var(--mark)}
+.collection-summary>div {display:grid; grid-template-columns:repeat(2,1fr); column-gap:24px; margin-bottom:10px}
+.collection-summary button {
   display:flex; align-items:center; text-align:left; gap:8px; padding:8px 0;
   min-height:42px; border-top:1px solid var(--line); font-size:14px;
 }
-.beacon-summary button>.icon {margin-left:auto; color:var(--muted); width:16px}
-.beacon-summary button:has(.lit)>.icon {color:#ffa293}
+.collection-summary button>.icon {margin-left:auto; color:var(--muted); width:16px}
+.collection-summary button:has(.found)>.icon {color:var(--mark)}
 @media(max-width:740px){
   #acts .has-progress::before {width:5px; height:5px; bottom:7%; outline-offset:1px}
-  .chapter>.primary+.beacon-count {margin:20px 0 0 10px; font-size:13px; gap:3px}
+  .chapter>.primary+.collection-count {margin:20px 0 0 10px; font-size:13px; gap:3px}
   .area-actions {font-size:13px}
   .area-actions summary,.area-actions [data-set-progress],.area-actions .saved-place {font-size:13px; gap:4px}
-  .beacon-task {gap:8px}
-  .beacon-summary>div {grid-template-columns:1fr}
+  .collection-task {gap:8px}
+  .collection-summary>div {grid-template-columns:1fr}
   article.active::before {top:20px}
 }
 @media(max-width:380px){
-  .chapter>.primary:has(+.beacon-count) {padding:0 10px; gap:6px}
-  .chapter>.primary+.beacon-count {font-size:12px; margin-left:4px}
+  .chapter>.primary:has(+.collection-count) {padding:0 10px; gap:6px}
+  .chapter>.primary+.collection-count {font-size:12px; margin-left:4px}
   .area-actions :is(.saved-place,[data-set-progress]) {margin-left:8.7em}
+}
+
+/* Keep native selection, including the system picker on touch browsers. */
+.objectives label.choice {display:grid; min-width:0}
+.choice select {
+  appearance:none; cursor:pointer; min-width:0; width:100%; min-height:44px;
+  padding:10px 36px 10px 14px; border:1px solid color-mix(in srgb,var(--accent) 44%,#263235);
+  border-radius:3px; color:var(--ink); font:15px/1.45 Inter;
+  text-overflow:ellipsis;
+  background:
+    linear-gradient(45deg,transparent 48%,var(--accent) 50% 67%,transparent 69%) right 19px center / 6px 6px no-repeat,
+    linear-gradient(-45deg,transparent 48%,var(--accent) 50% 67%,transparent 69%) right 14px center / 6px 6px no-repeat,
+    linear-gradient(120deg,var(--tint),transparent 72%), #0b1316;
+  box-shadow:inset 0 0 0 3px #070e10a8;
+}
+.choice select:hover,.choice select:focus {border-color:var(--accent)}
+.choice select:has(option[value=""]:checked) {color:#c2cccf}
+.choice option {background:#10191c;color:var(--ink)}
+.choice small {color:#ccd8d8; text-wrap:pretty}
+@supports (appearance:base-select) {
+  .choice select,.choice select::picker(select) {appearance:base-select}
+  .choice select::picker-icon {display:none}
+  .choice select {white-space:normal; overflow-wrap:anywhere}
+  .choice select::picker(select) {
+    width:anchor-size(width); max-width:94vw; max-height:55svh; padding:4px; margin-block:4px;
+    border:1px solid color-mix(in srgb,var(--accent) 44%,#263235);
+    border-radius:3px; background:#0b1316; box-shadow:0 12px 28px #000b; font:15px/1.45 Inter;
+  }
+  .choice option {min-height:43px; padding:10px 12px; background:none; white-space:normal; cursor:pointer}
+  .choice option+option {border-top:1px solid var(--line)}
+  .choice option:checked {color:var(--accent)}
+  .choice option:is(:hover,:focus-visible) {background:var(--tint); color:var(--ink)}
+  .choice option::checkmark {content:'◆'; color:var(--accent); font-size:10px}
+  .choice small {display:none}
 }
