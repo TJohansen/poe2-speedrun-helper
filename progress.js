@@ -14,7 +14,8 @@ function nextPending(profile, route, index) {
 export function inferProgress(profile, route) {
   for (let index = route.length - 1; index >= 0; index--) {
     const { id } = route[index]
-    if (profile.checks[id]?.some(Boolean) || profile.picks[id]?.some(Boolean) || profile.beacons?.[id]) {
+    if (profile.checks[id]?.some(Boolean) || profile.picks[id]?.some(Boolean) || profile.beacons?.[id] ||
+        profile.maps?.[id] || profile.acolytes?.[id]) {
       return nextPending(profile, route, index)
     }
   }

@@ -8,7 +8,7 @@
 <p align="center"><a href="https://tjohansen.github.io/poe2-speedrun-helper/"><strong>Open Exile’s Path →</strong></a></p>
 
 <p align="center">
-  <strong>6 acts</strong> &nbsp; ◆ &nbsp; <strong>115 stops</strong> &nbsp; ◆ &nbsp; <strong>24 passive skill points</strong> &nbsp; ◆ &nbsp; <strong>100 Spirit</strong>
+  <strong>6 acts</strong> &nbsp; ◆ &nbsp; <strong>115 stops</strong> &nbsp; ◆ &nbsp; <strong>24 weapon set passive points</strong> &nbsp; ◆ &nbsp; <strong>100 Spirit</strong>
 </p>
 
 ![Focus mode in Clearfell, showing Beira, the Cold Resistance reward and the Mud Burrow side path](design/focus.jpg)
@@ -21,7 +21,7 @@ Press <kbd>F</kbd> to switch views. In Focus mode, use <kbd>←</kbd> and <kbd>�
 
 ## Plan the next act
 
-**Overview** shows the whole act. Filter by **Rush**, **Explore**, **Required** or **Optional**, and hide areas you’ve finished. In Act III, track the six Vaal Beacons separately from area completion.
+**Overview** shows the whole act. Filter by **Rush**, **Explore**, **Required** or **Optional**, and hide areas you’ve finished. Track the six Vaal Beacons, four Treasure Map pieces and five Conquerors league Acolytes separately under **Rewards → All rewards**.
 
 Open **Rewards → Character bonuses** to compare your checked bonuses with what you can earn up to your current area. Select a missing upgrade to jump to its source.
 

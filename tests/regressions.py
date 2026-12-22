@@ -208,11 +208,11 @@ def beacons(page):
     assert page.get_attribute('[data-all=drowned-city]', 'aria-checked') == 'false'
     page.click('[data-expand=drowned-city]')
     assert not page.is_checked('[data-zone=drowned-city][data-task="1"]')
-    page.click('.beacon-count')
+    page.click('.collection-count.beacons')
     assert page.get_attribute('[data-reward-tab=all]', 'aria-selected') == 'true'
-    assert page.locator('dialog .beacon-summary [data-go]').count() == 6
+    assert page.locator('dialog .collection-summary.beacons [data-go]').count() == 6
     assert page.eval_on_selector('dialog', 'd => d.scrollWidth <= d.clientWidth')
-    page.click('dialog .beacon-summary [data-go=infested-barrens]')
+    page.click('dialog .collection-summary.beacons [data-go=infested-barrens]')
     page.click('.focus-info [data-beacon=infested-barrens] + .square')
     page.reload()
     assert page.is_checked('.focus-info [data-beacon=infested-barrens]')
@@ -223,13 +223,14 @@ def beacons(page):
     profile = saved(page)['all'][0]
     assert profile['beacons'] == {'jungle-ruins': True, 'infested-barrens': True}
     assert profile['progress'] == 'drowned-city'
-    assert not page.locator('.focus-info .beacon-guidance:visible').count()
+    assert not page.locator('.focus-info .collection-guidance:visible').count()
     page.click('#overviewMode')
     for zone in ['venom-crypts', 'chimeral-wetlands', 'jiquani-sanctum', 'matlan-waterways']:
         page.click(f'[data-expand="{zone}"]')
         page.click(f'[data-beacon="{zone}"] + .square')
     all_rewards(page)
-    assert 'Vaal Ruins' in page.inner_text('dialog .beacon-guidance')
+    page.click('dialog .collection-summary.beacons summary')
+    assert 'Vaal Ruins' in page.inner_text('dialog .collection-summary.beacons p')
     page.keyboard.press('Escape')
     page.click('#profile')
     with page.expect_download() as download:
@@ -241,6 +242,74 @@ def beacons(page):
     assert sum(copy['beacons'].values()) == 6
     assert copy['beacons'] == source['beacons']
     assert copy['progress'] == source['progress'] == 'drowned-city'
+    page.close()
+
+
+def side_objectives(page):
+    page.goto(URL)
+    original = dict(name='Map test', act=3, position={'3':'whakapanu'}, focus=False,
+                    checks={'whakapanu': [True, True, False], 'shrike-island': [None, True, True],
+                            'isle-of-kin': [False, False], 'kedge-bay': [True, True]},
+                    picks={'abandoned-prison': ['30% increased Life Recovery from Flasks']},
+                    progress='whakapanu', beacons={'jungle-ruins': True})
+    page.evaluate('([k,p]) => localStorage.setItem(k, JSON.stringify({active:0, all:[p]}))', [KEY, original])
+    page.reload()
+    assert '2 / 4' in page.inner_text('.collection-count.maps')
+    assert saved(page)['all'][0] == original
+    page.click('[data-expand=whakapanu]')
+    assert page.is_checked('[data-map=whakapanu]')
+    assert page.is_checked('[data-zone=whakapanu][data-task="0"]')
+    assert not page.is_checked('[data-zone=whakapanu][data-task="1"]')
+    page.click('[data-all=isle-of-kin]')
+    page.click('[data-expand=isle-of-kin]')
+    assert not page.is_checked('[data-map=isle-of-kin]')
+    page.click('[data-map=isle-of-kin] + .square')
+    page.click('.collection-count.maps')
+    assert page.locator('dialog .maps[open] [data-go]').count() == 4
+    page.click('dialog .maps [data-go=shrike-island]')
+    page.click('[data-map=shrike-island] + .square')
+    assert 'Dannig' in page.inner_text('.collection-guidance')
+    page.reload()
+    assert page.is_checked('[data-map=shrike-island]')
+    page.click('[data-tracker=maps]')
+    page.click('dialog .acolytes summary')
+    assert page.locator('dialog .acolytes [data-go]').count() == 5
+    page.click('dialog .acolytes [data-go=mausoleum]')
+    page.click('[data-acolyte=mausoleum] + .square')
+    assert not page.locator('.focus-info [data-task]:checked').count()
+    page.click('[data-finish=mausoleum]')
+    page.keyboard.press('ArrowLeft')
+    assert page.is_checked('[data-acolyte=mausoleum]')
+    page.click('#profile')
+    with page.expect_download() as download:
+        page.click('[data-action=export]')
+    def load_file(file):
+        page.click('#profile')
+        page.set_input_files('.profile-menu input[type=file]', file)
+    load_file(download.value.path())
+    page.wait_for_function("k=>JSON.parse(localStorage.getItem(k)).active===1",arg=KEY)
+    load_file({'name': 'old.json', 'mimeType': 'application/json',
+               'buffer': json.dumps({'version':1, 'profile':original}).encode()})
+    page.wait_for_function("k=>JSON.parse(localStorage.getItem(k)).active===2",arg=KEY)
+    first, copy, old = saved(page)['all']
+    assert first['maps'] == copy['maps'] and sum(copy['maps'].values()) == 4
+    assert first['acolytes'] == copy['acolytes'] == {'mausoleum': True}
+    assert old['maps'] == {'whakapanu': True, 'kedge-bay': True}
+    assert old['checks'] == {k:v[1:] for k,v in original['checks'].items()}
+    assert old['progress'] == 'whakapanu' and old['acolytes'] == {}
+    page.click('[data-expand=abandoned-prison]')
+    assert page.is_visible('[data-expand=abandoned-prison] .justice')
+    page.click('[data-go=abandoned-prison]')
+    assert page.input_value('select') == original['picks']['abandoned-prison'][0]
+    page.select_option('select', index=2)
+    page.reload()
+    assert 'Mana Recovery' in page.input_value('select')
+    assert page.eval_on_selector('.focus-info', 'e=>e.scrollWidth<=e.clientWidth')
+    for player in first, copy, old:
+        assert player['beacons'] == original['beacons']
+        assert player['picks'] == original['picks']
+        assert player['checks']['whakapanu'] == [True,False]
+    assert page.evaluate('k=>localStorage.getItem(k+".recovery")', KEY) is None
     page.close()
 
 
@@ -410,6 +479,7 @@ with sync_playwright() as pw:
     legacy_progress(new_page())
     campaign_progress(new_page())
     beacons(new_page(390,844))
+    side_objectives(new_page(390,844))
     privacy(new_page())
     navigation(new_page())
     stable_header(new_page())

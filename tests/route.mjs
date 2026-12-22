@@ -17,7 +17,7 @@ for (const act of acts) {
     if (z.returnTo) assert.ok(act.some(other=>other.id===z.returnTo),z.id)
     seen.add(z.id)
   }
-  assert.equal(act.filter(z=>z.reward==='+2 Passive Skill Points').length,2)
+  assert.equal(act.filter(z=>z.reward==='+2 Weapon Set Passive Skill Points').length,2)
 }
 assert.equal(zones.filter(z=>/Spirit/.test(z.reward)).reduce((n,z)=>n+parseInt(z.reward),0),100)
 assert.equal(zones.find(z=>z.id==='freythorn').branch,'hunting-grounds')
@@ -54,4 +54,13 @@ const last = zones.at(-1)
 run.checks[last.id] = last.tasks.map(()=>true)
 updateProgress(run,zones,last.id)
 assert.equal(run.progress, last.id)
-console.log('Validated',zones.length,'stops across six acts')
+
+// Map pieces and league encounters have their own checks.
+assert.deepEqual(zones.filter(z => z.map).map(z => z.id), [
+  'whakapanu', 'shrike-island', 'isle-of-kin', 'kedge-bay'
+])
+assert.ok(zones.filter(z => z.map).every(z => !z.tasks.some(t => /Map Piece/i.test(t))))
+assert.ok(!zones.find(z => z.id === 'isle-of-kin').tasks.some(t => /Mimok/i.test(t)))
+assert.equal(inferProgress({...run, checks:{}, maps:{'isle-of-kin':true}}, zones),'isle-of-kin')
+assert.equal(zones.find(z=>z.id==='halls-dead').choiceNames.length, 3)
+console.log('Validated', zones.length, 'stops and', zones.reduce((n,z)=>n+z.tasks.length,0), 'core checklist items across six acts')

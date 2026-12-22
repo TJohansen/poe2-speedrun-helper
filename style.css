@@ -92,6 +92,8 @@ article:hover{background-color:#c1f8ff07}
 .area[aria-expanded=true]>.icon,details[open] summary .icon:last-child{transform:rotate(180deg)}
 .benefit{color:#d9c4fa}
 .benefit i{width:32px;height:32px;flex:none;background:url(art/rewards.webp);background-size:300%;mix-blend-mode:screen}
+.benefit.justice {color:#f6d399}
+.benefit.justice i{background:url(art/justice.svg) center/contain no-repeat;filter:drop-shadow(0 0 5px #cf8f433d)}
 .jewel0,.jewel2{color:#8fe8ff}.jewel1,.jewel5,.jewel7{color:#f6d399}.jewel3,.jewel6{color:#ff9c8f}.jewel8{color:#ade9b8}
 .done .area{opacity:.61}
 .done .name,input:checked+.square+span{text-decoration:line-through;text-decoration-thickness:1px}
@@ -124,7 +126,7 @@ input:checked+.square+span{color:#bccacb}
 .focus .objectives{font-size:clamp(18px,1.6vw,32px)}
 .focus .objectives label{gap:1em}
 @media(min-width:741px){
- .focus .objectives .choice{grid-template-columns:1fr 1fr;gap:4px 16px}
+ .focus .objectives .choice{grid-template-columns: minmax(125px,auto) minmax(0,1fr);gap:4px 16px; max-width:680px}
  .focus .choice small{grid-column:2}
 }
 .focus .square{width:1.04em;height:1.04em;border:2px solid #f1ede4}
@@ -132,7 +134,7 @@ input:checked+.square+span{color:#bccacb}
 .focus .benefit i{width:2.15em;height:2.15em}
 .objectives .choice{display:grid;gap:6px;font-size:15px;min-width:0;color:var(--accent)}
 .choice small:empty{display:none}
-select,.profile-form input{background:#0e191c;border:1px solid #516263;padding:9px;color:var(--ink);min-width:0;width:100%}
+.profile-form input{background:#0e191c;border:1px solid #516263;padding:9px;color:var(--ink);min-width:0;width:100%}
 details{margin:16px 0 0;font-size:15px;color:#d4dedd}
 summary{cursor:pointer;gap:9px;width:max-content}
 summary::-webkit-details-marker{display:none}

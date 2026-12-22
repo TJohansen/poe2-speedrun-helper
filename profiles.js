@@ -1,4 +1,5 @@
 import { moving, toggleWind } from './wind.js'
+import { collections } from './collections.js'
 import { inferProgress } from './progress.js'
 const key = 'poe2-speedrun-helper.profiles.v1'
 const record = value => value && typeof value === 'object' && !Array.isArray(value)
@@ -11,7 +12,7 @@ export function profiles(zones, onSwitch) {
   const route = zones.filter(zone => isAct(zone.act))
   const empty = name => ({
     name, act: 0, position: {}, checks: {}, picks: {}, focus: false,
-    progress: route[0].id, beacons: {}
+    progress: route[0].id, beacons: {}, maps: {}, acolytes: {}
   })
 
   // Rebuild from known fields so a backup cannot introduce arbitrary object keys.
@@ -38,8 +39,13 @@ export function profiles(zones, onSwitch) {
         invalid()
         continue
       }
-      if (flags.length > zone.tasks.length) invalid()
-      profile.checks[id] = flags.slice(0,zone.tasks.length).map(Boolean)
+      // In older profiles the map piece was the first checkbox on each island.
+      // Split it out exactly once, including on partially completed islands.
+      const legacyMap = zone.map && data.maps === undefined
+      if (legacyMap && flags[0]) profile.maps[id] = true
+      const tasks = legacyMap ? flags.slice(1) : flags
+      if (tasks.length > zone.tasks.length) invalid()
+      profile.checks[id] = tasks.slice(0,zone.tasks.length).map(Boolean)
     }
     // Before progress markers, the Drowned City waypoint completed the area.
     // Keep that completion, but never infer a beacon from an area check.
@@ -56,11 +62,13 @@ export function profiles(zones, onSwitch) {
         return ''
       })
     }
-    if (data.beacons !== undefined) {
-      if (!record(data.beacons)) invalid()
-      else for (const [id, lit] of Object.entries(data.beacons)) {
-        if (byId.get(id)?.beacon !== true || typeof lit !== 'boolean') { invalid(); continue }
-        profile.beacons[id] = lit
+    for (const group of collections) {
+      const entries = data[group.key]
+      if (entries === undefined) continue
+      if (!record(entries)) { invalid(); continue }
+      for (const [id, value] of Object.entries(entries)) {
+        if (!byId.has(id) || !group.includes(byId.get(id)) || typeof value !== 'boolean') { invalid(); continue }
+        profile[group.key][id] = value
       }
     }
     if (isAct(byId.get(data.progress)?.act)) profile.progress = data.progress
